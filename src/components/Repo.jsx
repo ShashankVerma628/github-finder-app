@@ -1,51 +1,44 @@
-import { Link } from "react-router-dom";
-import { FaEye, FaInfo, FaCodeBranch, FaSitemap } from "react-icons/fa";
+import { count, date } from "./format";
 
-const Repos = ({ repo }) => {
-  console.log(repo);
-
+function Repo({ repo }) {
   const {
+    archived,
     created_at,
     default_branch,
     description,
+    fork,
     forks_count,
-    name,
     html_url,
+    language,
+    name,
+    stargazers_count,
     visibility,
-    watchers_count,
   } = repo;
 
-  return (
-    <div className="repo-container">
-      <div className="repo-header">
-        <h3 className="repo-title">{name}</h3>
-        <div className="repo-details">
-          <div className="details">
-            <FaEye title="Subscribers" /> {watchers_count} Subscribers
-          </div>
-          <div className="details">
-            <FaCodeBranch title="Default Branch" /> {default_branch}
-          </div>
-          <div className="details" style={{ textTransform: "capitalize" }}>
-            <FaInfo title="Visibility" /> {visibility}
-          </div>
-          <div className="details">
-            <FaSitemap /> {forks_count} forks
-          </div>
-        </div>
-      </div>
-      <p className="description">Description : {description}</p>
-      <p className="created-at">Created At : {created_at}</p>
-      <a
-        href={html_url}
-        title="View Repository on Github"
-        className="view-repo-link"
-        target="_blank"
-      >
-        Visit Repository
-      </a>
-    </div>
-  );
-};
+  const tags = [visibility, fork && "fork", archived && "archived"].filter(Boolean);
 
-export default Repos;
+  return (
+    <li className="repo">
+      <div className="repo-main">
+        <h3>
+          <a href={html_url} target="_blank" rel="noreferrer">
+            {name}
+          </a>
+          <span className="repo-tags">{tags.join(", ")}</span>
+        </h3>
+        {description && <p className="repo-description">{description}</p>}
+        <p className="repo-facts muted">
+          {language && <span>{language}</span>}
+          <span>Branch {default_branch}</span>
+          <span>Created {date(created_at)}</span>
+        </p>
+      </div>
+      <p className="repo-counts">
+        <span>{count(stargazers_count, "star")}</span>
+        <span>{count(forks_count, "fork")}</span>
+      </p>
+    </li>
+  );
+}
+
+export default Repo;

@@ -1,57 +1,76 @@
-import { useContext, useState } from "react";
-import GithubContext from "./context/GithubContext";
+import { useEffect, useRef, useState } from "react";
 import { FaSearch } from "react-icons/fa";
-import { searchUsers } from "../components/context/GithubActions";
+import Identicon from "./Identicon";
 
-function UserSearch({ setQuery }) {
-  const [text, setText] = useState("");
+function UserSearch({ query, onSearch, onClear }) {
+  const [text, setText] = useState(query);
+  const [isEmpty, setIsEmpty] = useState(false);
+  const input = useRef(null);
 
-  const { users, dispatch } = useContext(GithubContext);
+  // Keep the box in step with the address bar, e.g. after Back.
+  useEffect(() => {
+    setText(query);
+    setIsEmpty(false);
+  }, [query]);
 
   const handleChange = (e) => {
     setText(e.target.value);
+    setIsEmpty(false);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (text.length == 0) {
-      alert("Please Enter Something");
-    } else {
-      dispatch({ type: "SET_LOADING" });
-      const users = await searchUsers(text);
-      dispatch({ type: "GET_USERS", payload: users });
+    const trimmed = text.trim();
+    if (!trimmed) {
+      setIsEmpty(true);
+      input.current.focus();
+      return;
     }
+    onSearch(trimmed);
   };
 
-  const clearUsers = () => {
-    dispatch({ type: "CLEAR_USERS", payload: [] });
+  const handleClear = () => {
+    setText("");
+    onClear();
+    input.current.focus();
   };
 
-  console.log("token", process.env.GITHUB_TOKEN);
   return (
-    <div className="form-container container">
-      <form onSubmit={handleSubmit} className="form">
+    <form onSubmit={handleSubmit} className="search-form" role="search" noValidate>
+      <label htmlFor="user-search">Username or name</label>
+      <div className="search-row">
+        <Identicon seed={text.trim().toLowerCase() || "github finder"} size={60} />
         <input
+          id="user-search"
+          ref={input}
           value={text}
           onChange={handleChange}
           type="text"
-          className="form-input"
-          placeholder="Enter text here.."
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck="false"
+          enterKeyHint="search"
+          aria-invalid={isEmpty}
+          aria-describedby={isEmpty ? "search-error" : undefined}
         />
-        <button type="submit" className="btn btn-primary user-form-btn">
-          Go
-          <FaSearch />
+        <button type="submit" className="btn search-btn">
+          <FaSearch aria-hidden="true" />
+          <span>Search</span>
         </button>
-      </form>
-      {users.length === 0 ? (
-        ""
-      ) : (
-        <button onClick={clearUsers} className="btn btn-secondary clear-btn">
-          Clear
-        </button>
-      )}
-    </div>
+      </div>
+      <div className="search-foot">
+        {isEmpty && (
+          <p id="search-error" role="alert">
+            Type a username or name first.
+          </p>
+        )}
+        {query && !isEmpty && (
+          <button type="button" className="text-btn" onClick={handleClear}>
+            Clear search
+          </button>
+        )}
+      </div>
+    </form>
   );
 }
 
