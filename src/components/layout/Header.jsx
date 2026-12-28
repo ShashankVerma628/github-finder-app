@@ -1,23 +1,19 @@
-import { Link } from "react-router-dom";
-import { FaGithub } from "react-icons/fa";
+import { Link, NavLink } from "react-router-dom";
+import Identicon from "../Identicon";
 
 function Header() {
   return (
-    <header className="header">
+    <header className="site-header">
       <div className="container">
-        <div className="logo-container">
-          <Link to="/">
-            <FaGithub className="github-logo" />
-            Github Finder
-          </Link>
-        </div>
-        <nav className="nav-container">
-          <Link className="nav-link" to="/">
-            Home
-          </Link>
-          <Link className="nav-link" to="/about">
-            About
-          </Link>
+        <Link to="/" className="site-name">
+          <Identicon seed="github finder" size={28} />
+          GitHub Finder
+        </Link>
+        <nav aria-label="Main">
+          <NavLink to="/" end>
+            Search
+          </NavLink>
+          <NavLink to="/about">About</NavLink>
         </nav>
       </div>
     </header>

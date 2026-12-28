@@ -1,18 +1,17 @@
 import { Link } from "react-router-dom";
+import { avatar } from "./format";
 
-function UserItem({ user: { login, avatar_url } }) {
+function UserItem({ user: { login, avatar_url, type } }) {
   return (
-    <div className="user-container">
-      <div className="user-avatar">
-        <img src={avatar_url} alt={login} />
-      </div>
-      <div className="user-details">
-        <div className="name">{login}</div>
-        <Link className="user-profile-link" to={`/user/${login}`}>
-          View Profile
-        </Link>
-      </div>
-    </div>
+    <li>
+      <Link className="user-item" to={`/user/${login}`} state={{ fromSearch: true }}>
+        <img src={avatar(avatar_url, 96)} alt="" width="48" height="48" loading="lazy" />
+        <span className="user-item-text">
+          <span className="user-item-login">{login}</span>
+          {type === "Organization" && <span className="muted">Organization</span>}
+        </span>
+      </Link>
+    </li>
   );
 }
 

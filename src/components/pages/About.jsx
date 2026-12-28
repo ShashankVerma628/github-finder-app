@@ -1,38 +1,40 @@
+import usePageTitle from "../usePageTitle";
+
 function About() {
+  usePageTitle("About");
+
   return (
-    <div className="about-page-container">
-      <h1 className="page-title">About Us</h1>
-      <p style={{ marginBottom: "20px", fontSize: "1.5rem" }}>
-        This is a React project made for learning purpose. Here you can search a
-        github user using their username or name. And it'll display some of the
-        information which github api provides us. You can also visit searched
-        person's social media and visit that repository on Github.
+    <div className="container page prose">
+      <h1>About this app</h1>
+      <p>
+        I made GitHub Finder to learn React. Search for a person by username or
+        name to see their profile, their links and their public repositories.
       </p>
-      <p style={{ fontSize: "1.5rem", marginBottom: "2rem" }}>
-        The idea of this project was taken from Brad Traversy's Github Finder
-        app from his github repository. Here's the link to his{" "}
+      <p>
+        The idea came from{" "}
         <a
-          title="Github Repository Link"
-          style={{ color: "green", borderBottom: "1px solid green" }}
           href="https://github.com/bradtraversy/github-finder"
           target="_blank"
+          rel="noreferrer"
         >
-          code
-        </a>{" "}
-        .So Big thanks to him for providing such amazing ideas. But code was not
-        copied, I've written it from the scratch.
+          Brad Traversy's GitHub Finder
+        </a>
+        . The code here is my own, written from scratch. Thanks to Brad for the
+        idea.
       </p>
-      <p style={{ fontSize: "1.5rem" }}>
-        You can also visit my Github Profile from{" "}
-        <a
-          title="Github Profile Link"
-          style={{ color: "green", borderBottom: "1px solid green" }}
-          href="https://github.com/ShashankVerma628"
-          target="_blank"
-        >
-          here
-        </a>{" "}
-        ...
+      <h2>Why it sometimes asks you to wait</h2>
+      <p>
+        The app reads GitHub's public data without signing in. GitHub limits how
+        many of those requests each visitor can make, so after a lot of searches
+        you may need to wait before trying again.
+      </p>
+      <h2>Who made it</h2>
+      <p>
+        Shashank Verma. You can see my other projects on{" "}
+        <a href="https://github.com/ShashankVerma628" target="_blank" rel="noreferrer">
+          my GitHub profile
+        </a>
+        .
       </p>
     </div>
   );
